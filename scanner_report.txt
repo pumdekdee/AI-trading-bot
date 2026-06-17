@@ -1,0 +1,19 @@
+
+==================================================
+SCANNER REPORT — 2026-06-13 08:02 (สแกน 139 ตัว)
+==================================================
+USDCAD [Forex Major] BUY score 69.0 verdict STRONG
+  entry 1.39893 | SL 1.39704 | TP 1.40271
+  High score and bullish trend indicators support entry
+USDJPY [Forex Major] BUY score 56.0 verdict STRONG
+  entry 160.2 | SL 160.02 | TP 160.55
+  High score and uptrend on H4, confirms buying signal
+EURUSD [Forex Major] BUY score 54.0 verdict STRONG
+  entry 1.15654 | SL 1.15474 | TP 1.16014
+  Trend reversal and RSI oversold condition favor BUY entry at 1.15654
+GBPUSD [Forex Major] BUY score 54.0 verdict STRONG
+  entry 1.34028 | SL 1.33788 | TP 1.34508
+  Strong buy signal with high score and bullish trend indicators
+NZDUSD [Forex Major] BUY score 54.0 verdict WEAK
+  entry 0.58278 | SL 0.58135 | TP 0.58563
+  Mixed signals with downward trend H4 & neutral RSI

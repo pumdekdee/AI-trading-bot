@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI Trading Fund — จัดการกองทุน</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: 'Segoe UI', Tahoma, sans-serif; background: #0d1117; color: #e6edf3; padding: 24px; }
+  h1 { font-size: 1.4rem; margin-bottom: 4px; }
+  .sub { color: #8b949e; margin-bottom: 24px; font-size: .9rem; }
+  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+  @media (max-width: 900px) { .grid { grid-template-columns: 1fr; } }
+  .card { background: #161b22; border: 1px solid #30363d; border-radius: 10px; padding: 18px; }
+  .card h2 { font-size: 1.05rem; margin-bottom: 12px; color: #58a6ff; }
+  .row { display: flex; gap: 8px; margin-bottom: 12px; }
+  input { flex: 1; background: #0d1117; border: 1px solid #30363d; border-radius: 6px; padding: 8px 12px; color: #e6edf3; }
+  button { background: #238636; border: none; border-radius: 6px; padding: 8px 16px; color: #fff; cursor: pointer; font-weight: 600; }
+  button:hover { background: #2ea043; }
+  button.danger { background: #da3633; padding: 2px 10px; font-size: .8rem; }
+  button.secondary { background: #1f6feb; }
+  .chip { display: inline-flex; align-items: center; gap: 8px; background: #21262d; border: 1px solid #30363d;
+          border-radius: 20px; padding: 6px 8px 6px 14px; margin: 4px; font-weight: 600; }
+  .msg { margin-top: 8px; font-size: .85rem; color: #8b949e; min-height: 1.2em; }
+  table { width: 100%; border-collapse: collapse; font-size: .85rem; }
+  th, td { padding: 6px 8px; text-align: left; border-bottom: 1px solid #21262d; }
+  th { color: #8b949e; font-weight: 600; }
+  .buy { color: #3fb950; font-weight: 700; } .sell { color: #f85149; font-weight: 700; }
+  .verdict-STRONG { color: #3fb950; } .verdict-WEAK { color: #f85149; } .verdict-NORMAL { color: #d29922; }
+  .stat { display: inline-block; margin-right: 18px; }
+  .stat b { font-size: 1.3rem; display: block; }
+  .small { font-size: .78rem; color: #8b949e; }
+</style>
+</head>
+<body>
+
+<h1>🏦 AI Trading Fund — จัดการกองทุน</h1>
+<div class="sub">เพิ่ม/ลบสินค้าใน watchlist · ดูผลสแกนตลาดทั่วโลก · ติดตามผลงานจริง — <a href="/" style="color:#58a6ff">กลับหน้า Dashboard</a></div>
+
+<div class="grid">
+
+  <!-- Watchlist -->
+  <div class="card">
+    <h2>📋 Watchlist (สินค้าที่กองทุนเทรด)</h2>
+    <div class="row">
+      <input id="symInput" placeholder="เช่น US500, BTCUSD, AAPL, GBPUSD" onkeydown="if(event.key==='Enter')addSym()">
+      <button onclick="addSym()">+ เพิ่ม</button>
+    </div>
+    <div id="symList">กำลังโหลด...</div>
+    <div class="msg" id="symMsg"></div>
+    <div class="small">ระบบจะเช็คกับ MT5 ก่อนว่า broker มีสินค้านี้จริง · บอทอ่าน watchlist ใหม่ทุกรอบ ไม่ต้องรีสตาร์ท</div>
+  </div>
+
+  <!-- Performance -->
+  <div class="card">
+    <h2>📈 ผลงานจริงของกองทุน</h2>
+    <div id="perfBox">กำลังโหลด...</div>
+    <div class="small" style="margin-top:8px">อัปเดตอัตโนมัติทุก 6 ชม. โดย Performance Tracker · ระบบใช้ข้อมูลนี้ปรับ weight ของ agent อัตโนมัติ</div>
+  </div>
+
+  <!-- Scanner -->
+  <div class="card" style="grid-column: 1 / -1;">
+    <h2>🌍 Market Scanner — สินค้าน่าลงทุนทั่วตลาด</h2>
+    <div class="row">
+      <div id="scanInfo" class="small" style="flex:1; align-self:center;">—</div>
+      <button class="secondary" onclick="scanNow()" id="scanBtn">🔍 สแกนตอนนี้</button>
+    </div>
+    <table id="scanTable">
+      <thead><tr>
+        <th>Symbol</th><th>กลุ่ม</th><th>ทิศทาง</th><th>Score</th>
+        <th>จุดเข้า</th><th>SL</th><th>TP</th><th>AI Verdict</th><th>ความเห็น</th><th></th>
+      </tr></thead>
+      <tbody id="scanBody"><tr><td colspan="10">กำลังโหลด...</td></tr></tbody>
+    </table>
+  </div>
+
+</div>
+
+<script>
+async function loadSymbols() {
+  const r = await fetch('/api/symbols');
+  const d = await r.json();
+  renderSymbols(d.symbols);
+}
+function renderSymbols(symbols) {
+  document.getElementById('symList').innerHTML = symbols.map(s =>
+    `<span class="chip">${s} <button class="danger" onclick="removeSym('${s}')">✕</button></span>`
+  ).join('') || '<span class="small">ยังไม่มีสินค้า</span>';
+}
+async function addSym() {
+  const input = document.getElementById('symInput');
+  const sym = input.value.trim();
+  if (!sym) return;
+  document.getElementById('symMsg').textContent = '⏳ กำลังตรวจสอบกับ MT5...';
+  const r = await fetch('/api/symbols', { method:'POST',
+    headers:{'Content-Type':'application/json'}, body: JSON.stringify({symbol: sym}) });
+  const d = await r.json();
+  document.getElementById('symMsg').textContent = (d.ok ? '✅ ' : '❌ ') + d.message;
+  if (d.symbols) renderSymbols(d.symbols);
+  if (d.ok) input.value = '';
+}
+async function removeSym(sym) {
+  const r = await fetch('/api/symbols/' + sym, { method: 'DELETE' });
+  const d = await r.json();
+  document.getElementById('symMsg').textContent = (d.ok ? '✅ ' : '❌ ') + d.message;
+  if (d.symbols) renderSymbols(d.symbols);
+}
+
+async function loadScan() {
+  const r = await fetch('/api/scan_results');
+  const d = await r.json();
+  const body = document.getElementById('scanBody');
+  if (!d.top || !d.top.length) {
+    body.innerHTML = `<tr><td colspan="10">${d.message || 'ยังไม่มีผลสแกน'}</td></tr>`;
+    return;
+  }
+  document.getElementById('scanInfo').textContent =
+    `สแกนล่าสุด ${d.updated} · ตรวจ ${d.scanned} สินค้า · แสดง ${d.top.length} ตัวเด่น`;
+  body.innerHTML = d.top.map(c => `
+    <tr>
+      <td><b>${c.symbol}</b></td>
+      <td>${c.group || '-'}</td>
+      <td class="${c.direction === 'BUY' ? 'buy' : 'sell'}">${c.direction}</td>
+      <td>${c.score}</td>
+      <td>${c.entry ?? '-'}</td>
+      <td>${c.sl ?? '-'}</td>
+      <td>${c.tp ?? '-'}</td>
+      <td class="verdict-${c.verdict}">${c.verdict || '-'}</td>
+      <td class="small">${c.comment || '-'}</td>
+      <td><button onclick="quickAdd('${c.symbol}')">+ watchlist</button></td>
+    </tr>`).join('');
+}
+async function quickAdd(sym) {
+  document.getElementById('symInput').value = sym;
+  await addSym();
+}
+async function scanNow() {
+  const btn = document.getElementById('scanBtn');
+  btn.disabled = true; btn.textContent = '⏳ กำลังสแกน (หลายนาที)...';
+  try {
+    await fetch('/api/scan_now', { method: 'POST' });
+    await loadScan();
+  } finally {
+    btn.disabled = false; btn.textContent = '🔍 สแกนตอนนี้';
+  }
+}
+
+async function loadPerf() {
+  const r = await fetch('/api/performance');
+  const d = await r.json();
+  const box = document.getElementById('perfBox');
+  if (!d.total) { box.innerHTML = `<span class="small">${d.message || 'ยังไม่มีข้อมูล'}</span>`; return; }
+  const t = d.total;
+  let html = `
+    <span class="stat"><b>${t.trades}</b><span class="small">เทรดปิดแล้ว</span></span>
+    <span class="stat"><b>${t.win_rate}%</b><span class="small">Win rate</span></span>
+    <span class="stat"><b class="${t.profit >= 0 ? 'buy' : 'sell'}">$${t.profit}</b><span class="small">กำไรสุทธิ</span></span>
+    <table style="margin-top:10px"><thead><tr><th>Symbol</th><th>เทรด</th><th>Win%</th><th>กำไร</th></tr></thead><tbody>`;
+  for (const [sym, s] of Object.entries(d.per_symbol || {})) {
+    html += `<tr><td>${sym}</td><td>${s.trades}</td><td>${s.win_rate}%</td>
+             <td class="${s.profit >= 0 ? 'buy' : 'sell'}">$${s.profit}</td></tr>`;
+  }
+  box.innerHTML = html + '</tbody></table>';
+}
+
+loadSymbols(); loadScan(); loadPerf();
+setInterval(loadPerf, 60000);
+</script>
+</body>
+</html>

@@ -1,0 +1,97 @@
+{
+  "updated": "2026-06-13 08:00:33",
+  "run_count": 1,
+  "master_mode": "paused",
+  "symbols": {
+    "EURUSD": {
+      "time": "08:00",
+      "price": 1.15654,
+      "trend": "UP",
+      "rsi": 44.5,
+      "analysts": [
+        {
+          "agent": "Technical Analyst",
+          "emoji": "📊",
+          "vote": "BUY",
+          "confidence": 70,
+          "reason": "Strong trend and recent candle range suggests further upside.",
+          "key_signal": "Trend crossover with small price gain.",
+          "weight": 0.5
+        },
+        {
+          "agent": "Price Action Analyst",
+          "emoji": "🕯️",
+          "vote": "BUY",
+          "confidence": 70,
+          "reason": "Ascending triangle formation and strong bullish order block.",
+          "key_signal": "-",
+          "weight": 0.5
+        }
+      ],
+      "cio": {
+        "action": "HOLD",
+        "confidence": 60,
+        "score": 70.0,
+        "sl_pips": 80,
+        "tp_pips": 120,
+        "reasoning": "Mixed signals and weak analyst consensus"
+      },
+      "risk": {
+        "approved": false,
+        "lot_size": 0,
+        "rr_ratio": 0,
+        "reason": "CIO decided HOLD"
+      },
+      "trade": {
+        "executed": false,
+        "ticket": null,
+        "reason": "⏸ กองทุนอยู่ในโหมดพักเทรด — รอคำสั่งเจ้าของกองทุน"
+      }
+    },
+    "XAUUSD": {
+      "time": "08:00",
+      "price": 4218.58,
+      "trend": "UP",
+      "rsi": 63.5,
+      "analysts": [
+        {
+          "agent": "Technical Analyst",
+          "emoji": "📊",
+          "vote": "BUY",
+          "confidence": 70,
+          "reason": "Strong uptrend with EMAs and RSI overbought, recent highs hold",
+          "key_signal": "-",
+          "weight": 0.5
+        },
+        {
+          "agent": "Price Action Analyst",
+          "emoji": "🕯️",
+          "vote": "BUY",
+          "confidence": 80,
+          "reason": "Strong engulfing reversal pattern with price break above.",
+          "key_signal": "-",
+          "weight": 0.5
+        }
+      ],
+      "cio": {
+        "action": "HOLD",
+        "confidence": 60,
+        "score": 75.0,
+        "sl_pips": 80,
+        "tp_pips": 120,
+        "reasoning": "Mixed signals and slight RSI divergence."
+      },
+      "risk": {
+        "approved": false,
+        "lot_size": 0,
+        "rr_ratio": 0,
+        "reason": "CIO decided HOLD"
+      },
+      "trade": {
+        "executed": false,
+        "ticket": null,
+        "reason": "⏸ กองทุนอยู่ในโหมดพักเทรด — รอคำสั่งเจ้าของกองทุน"
+      }
+    }
+  }
+}

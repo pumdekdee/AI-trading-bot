@@ -1,0 +1,15 @@
+{
+  "terminal.integrated.automationProfile.windows": null,
+  "terminal.integrated.defaultProfile.windows": "Claude",
+  "terminal.integrated.profiles.windows": {
+    "Claude": {
+      "path": "powershell.exe",
+      "args": [
+        "-NoExit",
+        "-Command",
+        "chcp 65001; ollama launch claude --model qwen3-coder"
+      ]
+    }
+  },
+  "terminal.integrated.showExitAlert": false
+}

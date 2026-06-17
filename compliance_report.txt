@@ -1,0 +1,148 @@
+
+==================================================
+COMPLIANCE DAILY REPORT
+Date    : 2026-06-09
+Time    : 19:23:02
+==================================================
+
+SIGNAL SUMMARY
+--------------
+Total signals    : 20
+Approved trades  : 0
+  - BUY          : 0
+  - SELL         : 0
+Rejected         : 20
+Approval rate    : 0.0%
+
+RISK METRICS
+------------
+Average R/R ratio : 0
+Symbols traded    : EURUSD, XAUUSD
+
+TRADE LOG
+---------
+  2026-06-09 18:26 | EURUSD | HOLD | REJECTED
+  2026-06-09 18:26 | XAUUSD | HOLD | REJECTED
+  2026-06-09 18:34 | EURUSD | SELL | REJECTED
+  2026-06-09 18:34 | XAUUSD | SELL | REJECTED
+  2026-06-09 18:48 | EURUSD | 86 | REJECTED
+  2026-06-09 18:48 | XAUUSD | 50 | REJECTED
+  2026-06-09 18:49 | EURUSD | 50 | REJECTED
+  2026-06-09 18:50 | XAUUSD | 50 | REJECTED
+  2026-06-09 18:51 | EURUSD | 90 | REJECTED
+  2026-06-09 18:51 | XAUUSD | 60 | REJECTED
+  2026-06-09 18:54 | EURUSD | True | REJECTED
+  2026-06-09 18:55 | XAUUSD | False | REJECTED
+  2026-06-09 19:00 | EURUSD | True | REJECTED
+  2026-06-09 19:01 | XAUUSD | True | REJECTED
+  2026-06-09 19:03 | EURUSD | True | REJECTED
+  2026-06-09 19:03 | XAUUSD | True | REJECTED
+  2026-06-09 19:08 | EURUSD | True | REJECTED
+  2026-06-09 19:08 | XAUUSD | True | REJECTED
+  2026-06-09 19:17 | EURUSD | True | REJECTED
+  2026-06-09 19:17 | XAUUSD | True | REJECTED
+
+==================================================
+
+==================================================
+COMPLIANCE DAILY REPORT
+Date    : 2026-06-09
+Time    : 19:37:08
+==================================================
+
+SIGNAL SUMMARY
+--------------
+Total signals    : 22
+Approved trades  : 0
+  - BUY          : 0
+  - SELL         : 0
+Rejected         : 22
+Approval rate    : 0.0%
+
+RISK METRICS
+------------
+Average R/R ratio : 0
+Symbols traded    : XAUUSD, EURUSD
+
+TRADE LOG
+---------
+  2026-06-09 18:26 | EURUSD | HOLD | REJECTED
+  2026-06-09 18:26 | XAUUSD | HOLD | REJECTED
+  2026-06-09 18:34 | EURUSD | SELL | REJECTED
+  2026-06-09 18:34 | XAUUSD | SELL | REJECTED
+  2026-06-09 18:48 | EURUSD | 86 | REJECTED
+  2026-06-09 18:48 | XAUUSD | 50 | REJECTED
+  2026-06-09 18:49 | EURUSD | 50 | REJECTED
+  2026-06-09 18:50 | XAUUSD | 50 | REJECTED
+  2026-06-09 18:51 | EURUSD | 90 | REJECTED
+  2026-06-09 18:51 | XAUUSD | 60 | REJECTED
+  2026-06-09 18:54 | EURUSD | True | REJECTED
+  2026-06-09 18:55 | XAUUSD | False | REJECTED
+  2026-06-09 19:00 | EURUSD | True | REJECTED
+  2026-06-09 19:01 | XAUUSD | True | REJECTED
+  2026-06-09 19:03 | EURUSD | True | REJECTED
+  2026-06-09 19:03 | XAUUSD | True | REJECTED
+  2026-06-09 19:08 | EURUSD | True | REJECTED
+  2026-06-09 19:08 | XAUUSD | True | REJECTED
+  2026-06-09 19:17 | EURUSD | True | REJECTED
+  2026-06-09 19:17 | XAUUSD | True | REJECTED
+  2026-06-09 19:23 | EURUSD | True | REJECTED
+  2026-06-09 19:23 | XAUUSD | False | REJECTED
+
+==================================================
+
+==================================================
+COMPLIANCE DAILY REPORT
+Date    : 2026-06-13
+Time    : 07:58:48
+==================================================
+
+SIGNAL SUMMARY
+--------------
+Total signals    : 2
+Approved trades  : 0
+  - BUY          : 0
+  - SELL         : 0
+Rejected         : 2
+Approval rate    : 0.0%
+
+RISK METRICS
+------------
+Average R/R ratio : 0
+Symbols traded    : XAUUSD, EURUSD
+
+TRADE LOG
+---------
+  2026-06-13 07:58 | EURUSD | True | REJECTED
+  2026-06-13 07:58 | XAUUSD | True | REJECTED
+
+==================================================
+
+==================================================
+COMPLIANCE DAILY REPORT
+Date    : 2026-06-13
+Time    : 08:53:52
+==================================================
+
+SIGNAL SUMMARY
+--------------
+Total signals    : 4
+Approved trades  : 0
+  - BUY          : 0
+  - SELL         : 0
+Rejected         : 4
+Approval rate    : 0.0%
+
+RISK METRICS
+------------
+Average R/R ratio : 0
+Symbols traded    : EURUSD, XAUUSD
+
+TRADE LOG
+---------
+  2026-06-13 07:58 | EURUSD | True | REJECTED
+  2026-06-13 07:58 | XAUUSD | True | REJECTED
+  2026-06-13 08:00 | EURUSD | False | REJECTED
+  2026-06-13 08:00 | XAUUSD | False | REJECTED
+
+==================================================

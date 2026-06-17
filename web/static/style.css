@@ -1,0 +1,150 @@
+@import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap');
+*{box-sizing:border-box;margin:0;padding:0;}
+body{
+  background:#0a0010;
+  color:#ccc;
+  font-family:'Press Start 2P',monospace;
+  font-size:8px;
+  overflow:hidden;
+  height:100vh;
+}
+#app{display:flex;flex-direction:column;height:100vh;}
+
+/* Top Bar */
+#topbar{
+  background:#0d0018;
+  border-bottom:2px solid #6600cc;
+  padding:5px 12px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  flex-shrink:0;
+  height:28px;
+}
+.topbar-left{display:flex;align-items:center;gap:8px;color:#cc44ff;white-space:nowrap;}
+.status-dot{width:7px;height:7px;background:#44ff88;border-radius:1px;flex-shrink:0;}
+#ticker-wrap{flex:1;overflow:hidden;margin:0 12px;}
+#ticker{color:#ffaa00;font-size:6px;white-space:nowrap;animation:ticker 25s linear infinite;}
+@keyframes ticker{0%{transform:translateX(100%)}100%{transform:translateX(-100%)}}
+#clock{color:#44ffcc;font-size:7px;white-space:nowrap;}
+
+/* Main Layout */
+#main-grid{
+  display:grid;
+  grid-template-columns:160px 1fr;
+  flex:1;
+  overflow:hidden;
+  min-height:0;
+}
+
+/* Left Panel */
+#left-panel{
+  background:#0d0020;
+  border-right:1px solid #330066;
+  padding:6px;
+  overflow-y:auto;
+  display:flex;
+  flex-direction:column;
+  gap:5px;
+  flex-shrink:0;
+}
+.panel-title{
+  color:#cc44ff;
+  font-size:5px;
+  border-bottom:1px solid #330066;
+  padding-bottom:3px;
+  letter-spacing:1px;
+  margin-bottom:2px;
+}
+.info-card{
+  background:#130028;
+  border:1px solid #330066;
+  border-radius:2px;
+  padding:5px;
+}
+.info-row{
+  display:flex;
+  justify-content:space-between;
+  margin-bottom:3px;
+  font-size:6px;
+  gap:4px;
+}
+.green{color:#44ff88;}
+.yellow{color:#ffaa00;}
+.cyan{color:#44ffcc;}
+.red{color:#ff4466;}
+
+/* Center Panel */
+#center-panel{
+  display:flex;
+  flex-direction:column;
+  background:#0f0018;
+  overflow:hidden;
+  min-height:0;
+}
+
+/* Chart */
+#chart-container{
+  background:#080014;
+  border-bottom:1px solid #330066;
+  padding:6px 8px;
+  flex-shrink:0;
+  height:180px;
+}
+.chart-header{
+  display:flex;
+  align-items:center;
+  gap:8px;
+  margin-bottom:4px;
+}
+.price-display{color:#44ff88;font-size:12px;}
+.symbol-tabs{margin-left:auto;display:flex;gap:4px;}
+.sym-btn{
+  background:#110022;
+  border:1px solid #330066;
+  color:#666;
+  font-family:'Press Start 2P',monospace;
+  font-size:5px;
+  padding:3px 6px;
+  cursor:pointer;
+  border-radius:2px;
+}
+.sym-btn.active{border-color:#cc44ff;color:#cc44ff;}
+#chart-canvas{width:100%;height:140px;image-rendering:pixelated;}
+
+/* HQ Canvas */
+#hq-container{
+  flex:1;
+  padding:6px 8px;
+  overflow:hidden;
+  min-height:0;
+  display:flex;
+  flex-direction:column;
+}
+.hq-header{
+  display:flex;
+  align-items:center;
+  gap:8px;
+  margin-bottom:4px;
+  flex-shrink:0;
+}
+#hq-canvas{
+  flex:1;
+  width:100%;
+  height:100%;
+  image-rendering:pixelated;
+  image-rendering:crisp-edges;
+}
+
+/* Chat */
+#chat-panel{
+  background:#080014;
+  border-top:2px solid #330066;
+  padding:5px 12px;
+  flex-shrink:0;
+  height:72px;
+  overflow:hidden;
+}
+
+@keyframes blink{0%,100%{opacity:1}50%{opacity:0}}
+.blink{animation:blink 1s step-end infinite;}

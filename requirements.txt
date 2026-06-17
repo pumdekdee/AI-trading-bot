@@ -1,0 +1,16 @@
+flask
+flask-cors
+ollama
+yfinance
+feedparser
+requests
+pandas
+numpy
+ta
+xgboost
+scikit-learn
+quantstats
+QuantLib
+PyPortfolioOpt
+ccxt
+joblib

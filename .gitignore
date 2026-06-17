@@ -1,0 +1,20 @@
+# ข้อมูลส่วนตัว — ไม่ขึ้น GitHub
+data/*.jsonl
+data/*.json
+data/ml_models/
+data/reports/
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+.venv/
+venv/
+
+# ความลับ
+.env
+*.key
+
+# OS
+.DS_Store
+Thumbs.db
